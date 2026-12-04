@@ -1,0 +1,154 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: #141e30;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.container{
+    width: 400px;
+    background: #1c2b40;
+    padding:35px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+}
+
+h1{
+    color: #00e5ff;
+    font-size: 30px;
+    font-weight:700;
+}
+
+.subtitle {
+    color: #b0bec5;
+    margin-top: 8px;
+    margin-bottom: 25px;
+}
+
+.score-box,
+.timer-box {
+    background: #263b55;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 12px;
+}
+
+.stats,
+.timer{
+    font-size: 35px;
+    color: #00e5ff;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+button {
+    flex: 1;
+    padding: 13px 8px;
+    border-radius: 9px;
+    background:#00bcd4;;
+    color:  #10202d;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover:not(:disabled) {
+    background:  #ff00ff;
+    transform: translateY(-3px);
+     color: #141e30; /* Text Color */
+
+    box-shadow: 0 0 10px #00e5ff,
+                0 0 25px #00e5ff; 
+}
+
+button:disabled {
+    background: #607d8b;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.message {
+    margin-top: 22px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.target {
+    color: #b0bec5;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+@media (max-width: 450px) {
+    .container {
+        width: 90%;
+        padding: 22px;
+    }
+}
+
+
+/* Side Animation */
+body::before,
+body::after {
+    content: ""; /* Empty Element তৈরি */
+
+    position: fixed; /* Screen-এ নির্দিষ্ট অবস্থান */
+
+    width: 180px; /* Circle Width */
+    height: 180px; /* Circle Height */
+
+    border-radius: 50%; /* গোল Shape */
+
+    background: #00e5ff; /* Neon Color */
+
+    filter: blur(80px); /* Glow Effect */
+
+    opacity: 0.5; /* Transparency */
+
+    z-index: -1; /* Game-এর পিছনে থাকবে */
+
+    animation: float 5s ease-in-out infinite alternate;
+    /* Animation চালু */
+}
+
+/* Left Side */
+body::before {
+    left: 5%; /* বাম পাশের অবস্থান */
+    top: 20%; /* উপর থেকে অবস্থান */
+}
+
+/* Right Side */
+body::after {
+    right: 5%; /* ডান পাশের অবস্থান */
+    bottom: 20%; /* নিচ থেকে অবস্থান */
+}
+
+/* Floating Animation */
+@keyframes float {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-70px);
+    }
+
+}
+
+
